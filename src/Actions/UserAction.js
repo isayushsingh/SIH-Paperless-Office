@@ -1,6 +1,5 @@
 import api from '../utils/api'
 import axios from 'axios';
-import { setLogLevel } from 'firebase';
 var bcrypt = require('bcryptjs');
 var RSA = require('hybrid-crypto-js').RSA;
 var Crypt = require('hybrid-crypto-js').Crypt;
@@ -103,11 +102,6 @@ export const logout = (userObj) =>{
     return (dispatch, getState) =>
     {
         console.log(userObj)
-        api.notification().delete(userObj.id,sessionStorage.getItem("token")).then(
-            res=>{
-                console.log(res.data);
-            }
-        )
         dispatch({type:'USER_LOGOUT', payload:userObj})
         // maybe send data 
         // api.users().update(userObj.id,userObj).then(

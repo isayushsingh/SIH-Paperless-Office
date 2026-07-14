@@ -1,13 +1,7 @@
 import axios from "axios";
 
 
-<<<<<<< HEAD
-//const Endpoint = "https://024776d84f2b.ngrok.io"
-const Endpoint = "http://localhost:3030"
-=======
-const Endpoint = "https://462ed0c972d2.ngrok.io"
-//const Endpoint = "http://localhost:3030"
->>>>>>> upstream/master
+const Endpoint = process.env.REACT_APP_API_URL || "http://localhost:3030";
 
 export default { 
 
@@ -87,11 +81,4 @@ export default {
       }
     },
 
-    notification(){
-      return {
-        get : (id,token) => axios.get(`${Endpoint}/notifications/${id}?token=${token}`),
-        delete : (id,token) => axios.post(`${Endpoint}/notifications/${id}`,{"token":token}),
-    }
-    }
-          
 }

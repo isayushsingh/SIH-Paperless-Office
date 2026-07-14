@@ -146,15 +146,13 @@ class SearchUser extends React.Component{
              <Paper className={classes.headerSearchBox} elevation={0} square>
 			 <Grid container spacing={3} direction="row" justify="flex-start" alignItems="flex-start">
 				 <Grid item xs={7} sm={8} md={10}>
-					<Tooltip title="Search a User by ID" arrow placement="top-start">
-						<SearchBar
-						placeholder = "Search a User by ID"
-						value = {this.state.value}
-						onChange={(newValue) => this.handleChange(newValue)}
+					<SearchBar
+					placeholder = "Search a User by ID"
+					value = {this.state.value}
+					onChange={(newValue) => this.handleChange(newValue)}
                         onRequestSearch={() => this.handleSearch(this.state.value)}
-						fullWidth
-						/>
-					</Tooltip>
+					fullWidth
+					/>
 				</Grid>
 			  	<Grid item xs={5} sm={4} md={2}>
 					<Button variant="contained" color="secondary" onClick = { this.handleSearch} fullWidth>
