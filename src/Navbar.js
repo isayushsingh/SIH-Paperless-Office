@@ -15,7 +15,6 @@ import TodayIcon from '@material-ui/icons/Today';
 // import useStyles from './Style'
 import PageviewIcon from '@material-ui/icons/Pageview';
 import Typography from '@material-ui/core/Typography';
-import ChatIcon from '@material-ui/icons/Chat';
 import FolderIcon from '@material-ui/icons/Folder';
 import WorkIcon from '@material-ui/icons/Work';
 import PlayCircleFilledWhiteIcon from '@material-ui/icons/PlayCircleFilledWhite';
@@ -64,7 +63,6 @@ function Listitems(props) {
   pageDict['/status']=5;
   pageDict['/getForm']=6;
   pageDict['/approve']=7;
-  pageDict['/chat']=8;
   pageDict['/analytics']=9;
   pageDict['/searchuser'] = 11
   pageDict['/Hierarchy'] = 12
@@ -270,15 +268,6 @@ function Listitems(props) {
           </ListItem>
         {/* </Tooltip> */}
 
-        {/* <Tooltip title={props.open ? "" : "Chat"}> */}
-          <ListItem button={!(selectedIndex===8)} selected={selectedIndex===8} onClick={() => handleNavlink('/chat',8)}>
-            <ListItemIcon className={classes.navBarIcons}>
-              <ChatIcon />
-            </ListItemIcon>
-            <ListItemText primary="Chat" />
-          </ListItem>
-        {/* </Tooltip> */}
- 
 	      {/* <Tooltip title={props.open ? "" : "Analytics"}> */}
           <ListItem button={!(selectedIndex===9)} selected={selectedIndex===9} onClick={() => handleNavlink('/analytics',9)}>
             <ListItemIcon className={classes.navBarIcons}>

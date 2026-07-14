@@ -359,16 +359,14 @@ class ArchivedComponent extends Component {
 				<Paper className={classes.headerSearchBox} elevation={0} square>
 					<Grid container spacing={3} direction="row" justify="flex-start" alignItems="flex-start">
 						<Grid item xs={7} sm={8} md={10}>
-							<Tooltip title="Search other Workflows by ID" arrow placement="top-start">
-								<SearchBar
-								placeholder = "Search other Workflows by ID"
-								value={this.state.searchId}
-								onChange={(newValue) => this.handleChange(newValue)}
-								onRequestSearch={() => {
-									this.handleGetWorkflow(this.state.searchId);}}
-								fullWidth
-								/>
-							</Tooltip>
+							<SearchBar
+							placeholder = "Search other Workflows by ID"
+							value={this.state.searchId}
+							onChange={(newValue) => this.handleChange(newValue)}
+							onRequestSearch={() => {
+								this.handleGetWorkflow(this.state.searchId);}}
+							fullWidth
+							/>
 						</Grid>
 						<Grid item xs={5} sm={4} md={2}>
 							<Button variant="contained" color="secondary" onClick={() => {

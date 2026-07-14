@@ -33,16 +33,12 @@ import ESignComponent from './Signatures/ESignComponent'
 import StatusComponent from './Workflow/StatusComponent'
 import ArchivedComponent from './Workflow/ArchivedComponent'
 import api from './utils/api'
-import Root from './Chat/Component/Root/Root'
 import { toast, ToastContainer } from 'react-toastify'
 import { Box, makeStyles, useTheme, Tooltip } from '@material-ui/core';
 import Container from '@material-ui/core/Container'
 //import { Alert } from 'react-native';
-import { messaging } from './Chat/Config/MyFirebase'
-import firebase from 'firebase'
 import Calendar from './Calendar/Calendar'
 import AnalyticDashboard from './Analytics/AnalyticDashbard';
-import FirepadEditor from './TextEditor/Firepad';
 import MyMails from './Email/MyMails';
 import ComposeMail from './Email/ComposeMail';
 import style from './StyleSheet';
@@ -59,13 +55,6 @@ function Dashboard({ userObj, logout},props) {
 
 
 
-  
-  // window.addEventListener('load', async () => {
-  //   const registration = await navigator.serviceWorker.register('./firebase-messaging-sw.js', {
-  //       updateViaCache: 'none'
-  //   });
-  // messaging.useServiceWorker(registration);
-  // })
 
   // const classes = useStyles();
   const { window } = props;
@@ -74,7 +63,6 @@ function Dashboard({ userObj, logout},props) {
     title: "Demo Notification",
     content: "demo content for testing notification feature"
   }]);
-  const [pushNotif, setPushNotifs] = React.useState({});
 
   const [myWorkflows, setMyWorkflows] = React.useState(null)
   const [notArchivedWorkflows, setNotArchivedWorkflows] = React.useState(null)
@@ -174,60 +162,6 @@ function Dashboard({ userObj, logout},props) {
 
   },[])
 
-
-  
-  React.useEffect(() => {
-
-    
-  messaging.requestPermission()
-    .then(function () {
-      console.log('Have Permission')
-      return messaging.getToken()
-    })
-    .then(function (token) {
-      
-      if(token){
-
-        sessionStorage.setItem("token", token)
-      
-      api.notification().get(userObj.id,token)
-      .then(
-        (res) => {
-          setNotifs(res.data.notifs.reverse())
-        }
-      )
-      }
-      console.log(token)
-    })
-    .catch(function (err) {
-      console.log(err)
-    })
-
-    const unsubscribe = messaging.onMessage(async payload => {
-      console.log(payload)
-      const n = {
-        title: payload.notification.title,
-        content: payload.notification.body
-      }
-      setPushNotifs(n)
-    });
-
-    return unsubscribe;
-  }, []);
-  React.useEffect(() => {
-
-    setNotifs([pushNotif, ...notifs])
-  }, [pushNotif]);
-  // messaging.onMessage(function(payload){
-  //   console.log(payload);
-  //   const n = {
-  //     title: payload.notification.title,
-  //     content : payload.notification.body
-  //   }
-  //   setNotifs([n,...notifs])
-
-
-  // })
   const handleDrawerToggle = () => {
     setOpen(!open);
   };
@@ -408,7 +342,6 @@ function Dashboard({ userObj, logout},props) {
       <Route exact path='/approve' render={()=> renderApprovalComponent()} />
       <Route exact path='/status' render={ () => renderStatusComponent() }/>
        <Route exact path='/archive' render={ () => renderArchivedComponent() }/>
-      <Route exact path='/chat' component={() => <Root userObj={userObj} />}/>
       <Route exact path='/analytics' component={() => <AnalyticDashboard userObj={userObj} />}/>
       <Route exact path='/searchuser' render={() => <SearchUser userObj={userObj} />} />
       <Route exact path='/Hierarchy' render={() => <DisplayHierarchy userObj={userObj} />} />
